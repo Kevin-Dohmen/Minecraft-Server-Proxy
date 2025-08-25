@@ -1,0 +1,9 @@
+services:
+  nginx-proxy:
+    image: nginx:latest
+    ports:
+      - "25565:25565"
+    volumes:
+      - ./NGINX/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./NGINX/stream.d:/etc/nginx/stream.d
+    restart: unless-stopped
